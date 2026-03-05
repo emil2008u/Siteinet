@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтернет-магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface2: #222;
+            --border: #2e2e2e;
+            --accent: #c8f135;
+            --accent2: #ff5c5c;
+            --text: #f0f0f0;
+            --muted: #888;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        nav a:hover { color: var(--text); background: var(--border); }
+
+        .nav-cart {
+            background: var(--accent) !important;
+            color: #0f0f0f !important;
+            font-weight: 600 !important;
+        }
+        .nav-cart:hover { background: #b5d92d !important; }
+
+        /* ─── SEARCH BAR ─── */
+        .search-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+            padding: 48px 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-section h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .search-section h1 span {
+            color: var(--accent);
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            max-width: 680px;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        #search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(200,241,53,0.12);
+        }
+
+        #search-input::placeholder { color: var(--muted); }
+
+        .search-btn {
+            padding: 14px 28px;
+            background: var(--accent);
+            color: #0f0f0f;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+        .search-btn:hover { background: #b5d92d; }
+        .search-btn:active { transform: scale(0.98); }
+
+        /* ─── CATEGORIES ─── */
+        .categories-wrap {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-bottom: 16px;
+        }
+
+        .category-btn {
+            padding: 8px 18px;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-btn:hover, .category-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0f0f0f;
+            font-weight: 600;
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 40px 100px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .results-count span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ─── PRODUCT GRID ─── */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #3a3a3a;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+        }
+
+        .badge-discount {
+            display: inline-block;
+            background: var(--accent2);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-family: 'Syne', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .in-stock { color: #4ade80; }
+        .out-of-stock { color: var(--accent2); }
+
+        /* ─── CARD BUTTONS ─── */
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .qty-input {
+            width: 64px;
+            padding: 10px 10px;
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .qty-input:focus { border-color: var(--accent); }
+
+        .btn-cart {
+            flex: 1;
+            padding: 11px 16px;
+            background: var(--accent);
+            color: #0f0f0f;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-cart:hover { background: #b5d92d; }
+        .btn-cart:active { transform: scale(0.97); }
+
+        .btn-disabled {
+            flex: 1;
+            padding: 11px 16px;
+            background: var(--surface2);
+            color: var(--muted);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: not-allowed;
+            text-align: center;
+        }
+
+        /* ─── EMPTY STATE ─── */
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--muted);
+        }
+
+        .no-products p { font-size: 16px; margin-bottom: 20px; }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #0f0f0f;
+        }
+
+        /* ─── NO RESULTS ─── */
+        #no-results {
+            display: none;
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 13px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            .search-section { padding: 32px 20px 0; }
+            .search-section h1 { font-size: 28px; }
+            .container { padding: 24px 20px 100px; }
+            .search-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">🛒 Магазин</a>
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/admin">Адмінка</a>
+            <a href="/cart" class="nav-cart">Кошик 🛒</a>
+        </nav>
+    </header>
+
+    <!-- HERO + SEARCH -->
+    <section class="search-section">
+        <h1>Знайди що<br><span>потрібно</span></h1>
+
+        <div class="search-wrapper">
+            <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Пошук товарів..." autocomplete="off">
+            </div>
+            <button class="search-btn" onclick="doSearch()">Шукати</button>
+        </div>
+
+        <div class="categories-wrap">
+            <button class="category-btn active" onclick="filterByCategory('all', this)">Всі</button>
+            {% for category in categories %}
+            <button class="category-btn" onclick="filterByCategory('{{ category.id }}', this)">{{ category.name }}</button>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main class="container">
+        <div class="toolbar">
+            <div class="results-count">Показано <span id="count">{{ products|length }}</span> товарів</div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            {% for product in products %}
+            <div class="product-card" data-category="{{ product.category_id }}" data-name="{{ product.name|lower }}">
+
+                {% if product.old_price and product.old_price > product.price %}
+                <span class="badge-discount">ЗНИЖКА −{{ ((product.old_price - product.price) / product.old_price * 100) | int }}%</span>
+                {% endif %}
+
+                <div class="product-title">{{ product.name }}</div>
+                <div class="product-category">{{ product.category.name }}</div>
+                <div class="product-description">{{ product.description }}</div>
+
+                <div class="price-row">
+                    <span class="product-price">{{ product.price }} грн</span>
+                    {% if product.old_price and product.old_price > product.price %}
+                    <span class="old-price">{{ product.old_price }} грн</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-stock {% if product.in_stock %}in-stock{% else %}out-of-stock{% endif %}">
+                    {% if product.in_stock %}
+                        ✅ В наявності — {{ product.quantity }} шт.
+                    {% else %}
+                        ❌ Немає в наявності
+                    {% endif %}
+                </div>
+
+                <div class="card-actions">
+                    {% if product.in_stock %}
+                    <form action="/cart/add/{{ product.id }}" method="post" style="display:flex;gap:10px;width:100%;">
+                        <input type="number" name="quantity" value="1" min="1" max="{{ product.quantity }}" class="qty-input">
+                        <button type="submit" class="btn-cart">До кошика 🛒</button>
+                    </form>
+                    {% else %}
+                    <div class="btn-disabled">Немає в наявності</div>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% else %}
+            <div class="no-products">
+                <p>Поки що немає товарів</p>
+                <a href="/admin/product/new" class="btn-outline">+ Додати перший товар</a>
+            </div>
+            {% endfor %}
+
+            <div id="no-results">😕 Нічого не знайдено за вашим запитом</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Інтернет-магазин</p>
+    </footer>
+
+    <script>
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        const searchInput = document.getElementById('search-input');
+
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value.toLowerCase().trim();
+            applyFilters();
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') doSearch();
+        });
+
+        function doSearch() {
+            searchQuery = searchInput.value.toLowerCase().trim();
+            applyFilters();
+        }
+
+        function filterByCategory(categoryId, btn) {
+            activeCategory = categoryId;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const cards = document.querySelectorAll('.product-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+                const matchSearch = !searchQuery || card.dataset.name.includes(searchQuery);
+                const show = matchCat && matchSearch;
+                card.style.display = show ? 'block' : 'none';
+                if (show) visible++;
+            });
+
+            document.getElementById('count').textContent = visible;
+            document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

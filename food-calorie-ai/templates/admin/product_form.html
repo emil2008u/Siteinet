@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додати товар</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Додати новий товар</h1>
+        <nav>
+            <a href="/">На сайт</a>
+            <a href="/admin">Адмінка</a>
+        </nav>
+    </header>
+
+    <main>
+        <form method="post" style="max-width: 500px; margin: 0 auto;">
+            <div style="margin-bottom: 15px;">
+                <label for="name" style="display: block; margin-bottom: 5px;">Назва товару:</label>
+                <input type="text" id="name" name="name" required 
+                       style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="price" style="display: block; margin-bottom: 5px;">Ціна (грн):</label>
+                <input type="number" id="price" name="price" step="0.01" required
+                       style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="category_id" style="display: block; margin-bottom: 5px;">Категорія:</label>
+                <select id="category_id" name="category_id" required
+                        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="">Оберіть категорію</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="quantity" style="display: block; margin-bottom: 5px;">Кількість на складі:</label>
+                <input type="number" id="quantity" name="quantity" value="0"
+                       style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="description" style="display: block; margin-bottom: 5px;">Опис:</label>
+                <textarea id="description" name="description" rows="5"
+                          style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+            
+            <button type="submit" 
+                    style="background-color: #333; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                Додати товар
+            </button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2026 Інтернет-магазин</p>
+    </footer>
+</body>
+</html>

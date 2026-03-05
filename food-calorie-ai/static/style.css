@@ -1,0 +1,151 @@
+/* ─── RESET & BASE ─── */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222;
+    --border: #2e2e2e;
+    --accent: #c8f135;
+    --accent2: #ff5c5c;
+    --text: #f0f0f0;
+    --muted: #888;
+    --radius: 12px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+}
+
+/* ─── NAV ─── */
+nav {
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+nav a:hover {
+    color: var(--text);
+    background: var(--border);
+}
+
+/* ─── MAIN ─── */
+main {
+    padding: 40px 40px 100px;
+    min-height: 400px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    padding: 20px 40px;
+    text-align: center;
+    font-size: 13px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background: var(--accent);
+    color: #0f0f0f;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: #b5d92d;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: #0f0f0f;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+    header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 24px 20px 100px;
+    }
+
+    footer {
+        padding: 16px 20px;
+    }
+}

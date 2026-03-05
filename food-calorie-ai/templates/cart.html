@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик - Інтернет-магазин</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .cart-item-info {
+            flex: 2;
+        }
+        .cart-item-price {
+            flex: 1;
+            text-align: right;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        .cart-item-quantity {
+            flex: 1;
+            text-align: center;
+        }
+        .cart-item-actions {
+            flex: 1;
+            text-align: right;
+        }
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .btn-remove {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-remove:hover {
+            background-color: #c0392b;
+        }
+        .btn-update {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        .btn-update:hover {
+            background-color: #2980b9;
+        }
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            text-align: right;
+        }
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        .btn-checkout {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .continue-shopping {
+            display: inline-block;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛒 Інтернет-магазин - Кошик</h1>
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/cart">Кошик</a>
+            <a href="/admin">Адмінка</a>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        <h2>Ваш кошик</h2>
+        
+        {% if cart_items %}
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <h3>{{ item.name }}</h3>
+                </div>
+                <div class="cart-item-quantity">
+                    <form action="/cart/update/{{ item.id }}" method="post" style="display: inline;">
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="quantity-input">
+                        <button type="submit" class="btn-update">Оновити</button>
+                    </form>
+                </div>
+                <div class="cart-item-price">
+                    {{ item.price }} грн × {{ item.quantity }} = {{ item.total }} грн
+                </div>
+                <div class="cart-item-actions">
+                    <form action="/cart/remove/{{ item.id }}" method="post" style="display: inline;">
+                        <button type="submit" class="btn-remove">Видалити</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div class="cart-summary">
+                <h3>Загальна сума: <span class="total-price">{{ total_price }} грн</span></h3>
+                <form action="/checkout" method="get">
+                    <button type="submit" class="btn-checkout">Оформити замовлення</button>
+                </form>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <h3>Ваш кошик порожній</h3>
+                <p>Додайте товари до кошика, щоб зробити замовлення</p>
+                <a href="/" class="continue-shopping">Продовжити покупки</a>
+            </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>© 2026 Інтернет-магазин</p>
+    </footer>
+</body>
+</html>
